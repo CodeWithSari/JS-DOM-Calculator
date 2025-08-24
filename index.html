@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <style>
+    
+    .glow:hover {
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.7), 
+                  0 0 25px rgba(200, 200, 255, 0.6);
+      transform: scale(1.05);
+    }
+    .btn-glow:hover {
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.8),
+                  0 0 20px currentColor;
+      transform: scale(1.07);
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800">
+
+  <div class="bg-purple-900/95 rounded-3xl shadow-2xl p-6 w-80 border border-purple-700 glow transition duration-300">
+    <!-- Display -->
+    <input 
+      type="text" 
+      id="result" 
+      class="w-full text-right text-3xl p-4 mb-4 rounded-lg bg-purple-800 text-white border border-purple-600 outline-none"
+      placeholder="0"
+      readonly
+    />
+
+    <!-- Buttons Grid -->
+    <div class="grid grid-cols-4 gap-3">
+      <button class="h-14 text-xl font-bold rounded-lg bg-red-200 text-red-900 transition duration-300 btn-glow" onclick="clearText()">AC</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-orange-200 text-orange-900 transition duration-300 btn-glow" onclick="lastDigit()">⌫</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-indigo-200 text-indigo-900 transition duration-300 btn-glow" onclick="displayNumber('/')">÷</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-indigo-200 text-indigo-900 transition duration-300 btn-glow" onclick="displayNumber('*')">×</button>
+
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(7)">7</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(8)">8</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(9)">9</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-indigo-200 text-indigo-900 transition duration-300 btn-glow" onclick="displayNumber('-')">−</button>
+
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(4)">4</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(5)">5</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(6)">6</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-indigo-200 text-indigo-900 transition duration-300 btn-glow" onclick="displayNumber('+')">+</button>
+
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(1)">1</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(2)">2</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-green-100 text-green-900 transition duration-300 btn-glow" onclick="displayNumber(3)">3</button>
+      <button class="row-span-2 h-full text-xl font-bold rounded-lg bg-teal-200 text-teal-900 transition duration-300 btn-glow" onclick="calculation()">=</button>
+
+      <button class="col-span-2 h-14 text-xl font-bold rounded-lg bg-purple-100 text-purple-900 transition duration-300 btn-glow" onclick="displayNumber(0)">0</button>
+      <button class="h-14 text-xl font-bold rounded-lg bg-pink-100 text-pink-900 transition duration-300 btn-glow" onclick="displayNumber('.')">.</button>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>
